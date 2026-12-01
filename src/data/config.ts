@@ -42,7 +42,7 @@ const config = {
   // Header "GitHub stars" button. Set githubRepo to this portfolio's repo name
   // once it is pushed; leave empty to hide the button.
   githubUsername: "adityaklaur",
-  githubRepo: "",
+  githubRepo: "3d-portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
