@@ -18,7 +18,7 @@ An interactive 3D portfolio: press keys on a 3D keyboard of my tech stack, brows
 |---|---|
 | [FinTrust AI](https://github.com/adityaklaur/fintrust_ai) | Source-grounded RAG copilot for Indian banking/UPI grievances — 92.6% source-hit rate, 100% citation coverage |
 | [Healthcare RAG](https://github.com/adityaklaur/healthcare-rag) | Clinical Q&A with PostgreSQL + pgvector, row-level security and a five-state trust engine |
-| [SpacePlanner](https://github.com/adityaklaur/spaceplanner) | SGP4 satellite propagation and conjunction screening dashboard (Dash + Plotly) |
+| [SpacePlanner](https://github.com/adityaklaur/spaceplanner) ([live](https://spaceplanner-two.vercel.app)) | SGP4 conjunction screening with a real-time 3D globe (React + Three.js, Flask) |
 | [Halo-CME Detection](https://github.com/adityaklaur/halo_cme) | Research prototype detecting solar-wind disturbances in Aditya-L1 data |
 | [EvoX-DDoS](https://github.com/adityaklaur/EvoX-DDoS) | DDoS detection with conformal uncertainty, SHAP and explanation-drift monitoring |
 | [AI Research Assistant](https://github.com/adityaklaur/rag-research-assistant) | Upload documents and ask grounded questions (FastAPI + ChromaDB + Gemini) |

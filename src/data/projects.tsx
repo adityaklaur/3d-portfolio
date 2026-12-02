@@ -193,6 +193,7 @@ const PROJECT_SKILLS = {
   railway: brand("Railway", "railway-mono.svg"),
   render: brand("Render", "render-mono.svg"),
   vercel: brand("Vercel", "vercel-mono.svg"),
+  threejs: brand("Three.js", "threedotjs-mono.svg"),
   chroma: { title: "ChromaDB", bg: "black", fg: "white", icon: <span className="text-xs font-bold">Chr</span> },
   groq: { title: "Groq", bg: "black", fg: "white", icon: <span className="text-xs font-bold">Groq</span> },
   pgvector: { title: "pgvector", bg: "black", fg: "white", icon: <span className="text-xs font-bold">pgv</span> },
@@ -345,17 +346,15 @@ const projects: Project[] = [
   },
   {
     id: "spaceplanner",
-    category: "Orbital mechanics dashboard",
+    category: "Orbital mechanics console",
     title: "SpacePlanner",
     src: "/assets/projects-screenshots/spaceplanner/landing.jpg",
     screenshots: ["landing.jpg"],
     skills: {
-      frontend: [PROJECT_SKILLS.plotly],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.sgp4, PROJECT_SKILLS.numpy, PROJECT_SKILLS.docker, PROJECT_SKILLS.railway],
+      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.ts, PROJECT_SKILLS.threejs, PROJECT_SKILLS.vite],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.sgp4, PROJECT_SKILLS.numpy, PROJECT_SKILLS.flask, PROJECT_SKILLS.docker, PROJECT_SKILLS.vercel],
     },
-    // Re-enable once the demo is back up (Railway deployment currently returns 404):
-    // live: "https://spaceplanner-production.up.railway.app/",
-    live: "#",
+    live: "https://spaceplanner-two.vercel.app",
     github: "https://github.com/adityaklaur/spaceplanner",
     get content() {
       return (
@@ -364,27 +363,38 @@ const projects: Project[] = [
             Mission control for satellite conjunction screening.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A Dash + Plotly dashboard that pulls a live CelesTrak TLE snapshot
-            (with an offline fallback), propagates up to 15 satellites with the
-            SGP4 orbital model and screens every pair for close approaches.
+            Pulls live CelesTrak TLEs, propagates satellites with the SGP4 orbital
+            model and screens every pair for close approaches — visualised on a
+            real-time 3D globe with day/night lighting, ground tracks and a
+            playback timeline.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
+          <TypographyH3 className="my-4 mt-8">Real-time 3D globe</TypographyH3>
+          <p className="font-mono mb-2">
+            A React + Three.js console renders Earth with NASA imagery, city lights
+            on the night side and an atmosphere glow, rotated by sidereal time and
+            lit by the true sun position. Orbits leave fading trails; a ground-track
+            map shows the live day/night terminator, and a timeline plays the
+            screening window at up to 1200× with markers at every close approach.
+          </p>
+
           <TypographyH3 className="my-4 mt-8">Closest-approach screening</TypographyH3>
           <p className="font-mono mb-2">
-            Pairwise screening interpolates between propagation samples to find
-            the true closest approach, computing miss distance, time to closest
-            approach and relative speed, with an adjustable 10–1000 km threshold.
-            TEME coordinates are converted to geodetic ground tracks with Astropy
-            and shown in 2D and 3D.
+            Vectorized SGP4 samples every pair on a 30 s grid, then re-propagates the
+            best candidates at 1 s resolution to pin down miss distance, time of
+            closest approach and relative speed. Docked modules (such as the ISS
+            segments, which share one orbit) are recognised and kept out of the
+            alerts. Users can pick any of 12 CelesTrak groups or paste their own TLEs.
           </p>
 
           <TypographyH3 className="my-4 mt-8">Explainable decisions</TypographyH3>
           <p className="font-mono mb-2">
             A transparent decision engine ranks conjunctions into P1–P4 priorities
             (WATCH / MONITOR / PREPARE / ESCALATE) from miss distance, lead time and
-            relative speed, with first-order Δv avoidance estimates. Containerised
-            with Docker and covered by unit and smoke tests. Educational screening
+            relative speed, with first-order Δv avoidance estimates and a range-vs-time
+            chart for each pair. Containerised with Docker, deployed on Vercel and
+            covered by unit, API and browser tests. Educational screening
             estimates — not operational collision-probability analysis.
           </p>
         </div>
